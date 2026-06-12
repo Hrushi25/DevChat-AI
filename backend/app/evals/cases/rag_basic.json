@@ -1,0 +1,39 @@
+[
+  {
+    "id": "smoke_no_empty",
+    "question": "Say hello",
+    "expected_answer_contains": [],
+    "tags": ["smoke"]
+  },
+  {
+    "id": "file_context_smoke",
+    "question": "What file was uploaded?",
+    "file_context": {
+      "filename": "devtalk_info.txt",
+      "content": "This is the Devtalk AI project. It is an AI-powered coding assistant."
+    },
+    "expected_answer_contains": [],
+    "tags": ["file", "smoke"]
+  },
+  {
+    "id": "rag_project_name",
+    "question": "What is the project name?",
+    "file_context": {
+      "filename": "devtalk_info.txt",
+      "content": "This is the Devtalk AI project. It is an AI-powered coding and document assistant built with FastAPI and Next.js."
+    },
+    "expected_answer_contains": ["Devtalk AI"],
+    "tags": ["rag", "file", "requires-gemini"]
+  },
+  {
+    "id": "rag_with_sources",
+    "question": "What technologies are used?",
+    "file_context": {
+      "filename": "stack.txt",
+      "content": "Devtalk AI uses FastAPI for the backend, Next.js for the frontend, and LangGraph for agent orchestration."
+    },
+    "expected_answer_contains": ["FastAPI", "Next.js"],
+    "expected_source_contains": ["uploaded file"],
+    "tags": ["rag", "file", "requires-gemini", "requires-supabase"]
+  }
+]
